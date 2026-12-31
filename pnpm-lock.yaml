@@ -238,6 +238,15 @@ importers:
         specifier: ^4.3.5
         version: 4.3.5
 
+  packages/crypto:
+    dependencies:
+      '@muthirai/shared':
+        specifier: workspace:*
+        version: link:../shared
+      '@sd-jwt/core':
+        specifier: ^0.25.2
+        version: 0.25.2
+
   packages/db:
     dependencies:
       drizzle-orm:
@@ -253,6 +262,12 @@ importers:
       drizzle-kit:
         specifier: ^0.31.11
         version: 0.31.11
+
+  packages/shared:
+    dependencies:
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
 
 packages:
 
@@ -1024,6 +1039,9 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@owf/identity-common@0.12.0':
+    resolution: {integrity: sha512-sch4VuLXkVnNepAWco20vYLABs7tEH54SVchN8FTg+Dkz3VXqIavzDdHNDvIySaMiCe3s4RjTjuToDnTDPSfNA==}
+
   '@oxc-project/types@0.164.0':
     resolution: {integrity: sha512-1JjEcP70HexWwqyVcprAljkmeuPuX455ayiUrqnbXEt3NeN/N0+qxCkln3Gywccyd625TfmrqY3nwoLyKO6r6g==}
 
@@ -1130,6 +1148,9 @@ packages:
 
   '@rolldown/pluginutils@1.1.2':
     resolution: {integrity: sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA==}
+
+  '@sd-jwt/core@0.25.2':
+    resolution: {integrity: sha512-V8oeWEKUO3GqwdBszBur6j20J7EKvzUrHOsA/x4kwCbeXnLRSr1B6MunMbCcje44YJ6kldnErHtfsQRucTSZNg==}
 
   '@swc/helpers@0.5.24':
     resolution: {integrity: sha512-6tcXo4kA8HgGO7AVmawB57RYi/piBPYVHVcO6dXjX+SZw8GoHmi262sp4v2Ha2kNP9Cx84qei27yT+fjS1lxgg==}
@@ -2393,6 +2414,10 @@ snapshots:
   '@next/swc-win32-x64-msvc@16.5.3':
     optional: true
 
+  '@owf/identity-common@0.12.0':
+    dependencies:
+      zod: 4.6.7
+
   '@oxc-project/types@0.164.0': {}
 
   '@rolldown/binding-android-arm-eabi@1.6.0':
@@ -2446,6 +2471,10 @@ snapshots:
     optional: true
 
   '@rolldown/pluginutils@1.1.2': {}
+
+  '@sd-jwt/core@0.25.2':
+    dependencies:
+      '@owf/identity-common': 0.12.0
 
   '@swc/helpers@0.5.24': {}
 

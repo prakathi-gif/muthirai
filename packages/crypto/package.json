@@ -1,0 +1,12 @@
+{
+  "name": "@muthirai/crypto",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": { "typecheck": "tsc -p ." },
+  "dependencies": {
+    "@muthirai/shared": "workspace:*",
+    "@sd-jwt/core": "^0.25.2"
+  }
+}
