@@ -13,6 +13,9 @@ jobs:
     timeout-minutes: 10
     env:
       NEXT_TELEMETRY_DISABLED: 1
+      # A throwaway database on the GitHub machine. Not a real secret.
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
+      DATABASE_URL_UNPOOLED: postgresql://postgres:postgres@localhost:5432/postgres
     steps:
       - uses: actions/checkout@v6
 
@@ -22,7 +25,14 @@ jobs:
           runtime: node@24
           cache: true
 
+      # Postgres is already installed on GitHub's machines, only switched off.
+      - name: Start the test database
+        run: |
+          sudo systemctl start postgresql.service
+          sudo -u postgres psql -c "alter user postgres password 'postgres'"
+
       - run: pnpm typecheck
+      - run: pnpm db:migrate
       - run: pnpm test
       - run: pnpm build
 

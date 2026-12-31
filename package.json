@@ -7,14 +7,16 @@
     "node": ">=24.7"
   },
   "scripts": {
-    "dev": "pnpm --parallel --filter \"./apps/*\" dev",
+    "dev": "pnpm --parallel --filter @muthirai/web --filter @muthirai/api dev",
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck",
     "test": "vitest run",
     "db:generate": "pnpm --filter @muthirai/db generate",
     "db:migrate": "pnpm --filter @muthirai/db migrate",
     "create-admin": "pnpm --filter @muthirai/api create-admin",
-    "seed": "pnpm --filter @muthirai/api seed"
+    "seed": "pnpm --filter @muthirai/api seed",
+    "measure": "pnpm --filter @muthirai/api measure",
+    "check-proof": "node packages/crypto/scripts/check-proof.ts"
   },
   "devDependencies": {
     "@types/node": "^24.19.5",
