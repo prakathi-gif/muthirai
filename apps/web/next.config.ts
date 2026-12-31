@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const config: NextConfig = {
-  // Do not let Next.js write its own AGENTS.md. This project uses CLAUDE.md.
+  // Do not let Next.js generate extra files in this folder.
   agentRules: false,
   experimental: { agentUpgrade: false },
 };
