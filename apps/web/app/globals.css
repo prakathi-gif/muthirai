@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+/* Colours inspired by sealing wax, ink and paper. */
+@theme {
+  --color-paper: #faf8f4;
+  --color-ink: #1f1b18;
+  --color-muted: #5f5750;
+  --color-line: #ded7cc;
+  --color-seal: #8c1c1c;
+}

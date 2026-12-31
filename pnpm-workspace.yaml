@@ -1,0 +1,8 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Packages allowed to run their own install scripts.
+allowBuilds:
+  esbuild: true # used by drizzle-kit and vitest
+  sharp: false # image tool pulled in by Next.js, not used here
