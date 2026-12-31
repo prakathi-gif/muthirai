@@ -179,3 +179,24 @@ export const auditLogs = pgTable(
   },
   (t) => [index("audit_logs_institution_time_idx").on(t.institutionId, t.createdAt)],
 );
+
+// One-time links for creating a passkey. Used for the first login and again
+// if someone loses their device. A new passkey replaces the old ones.
+export const setupLinks = pgTable("setup_links", {
+  id: id(),
+  userId: uuid()
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  tokenHash: bytea().notNull().unique(),
+  expiresAt: time().notNull(),
+  usedAt: time(),
+  createdAt: createdAt(),
+});
+
+// Random values a passkey must sign. Each is deleted the first time it is used.
+export const authChallenges = pgTable("auth_challenges", {
+  id: id(),
+  challenge: text().notNull(),
+  setupLinkId: uuid().references(() => setupLinks.id, { onDelete: "cascade" }), // empty for login
+  expiresAt: time().notNull(),
+});

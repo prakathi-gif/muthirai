@@ -1,10 +1,48 @@
 @import "tailwindcss";
 
-/* Colours inspired by sealing wax, ink and paper. */
+/* Security-paper green, bottle-green ink, and sealing-wax red for the seal. */
 @theme {
-  --color-paper: #faf8f4;
-  --color-ink: #1f1b18;
-  --color-muted: #5f5750;
-  --color-line: #ded7cc;
-  --color-seal: #8c1c1c;
+  --color-paper: #e9f0eb;
+  --color-sheet: #fafcfa;
+  --color-ink: #12332b;
+  --color-muted: #48635a;
+  --color-line: #bccfc4;
+  --color-wax: #a11d2c;
+  --color-wax-dark: #7f1421;
+  --color-good: #17654a;
+  --color-warn: #7a4d00;
+  --font-sans: var(--font-anek), "Nirmala UI", system-ui, sans-serif;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-stretch: 112%;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* The two halves slide apart when a seal breaks. */
+.seal-half {
+  transition: transform 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.seal-broken .seal-left {
+  transform: translate(-7px, -5px) rotate(-5deg);
+}
+.seal-broken .seal-right {
+  transform: translate(8px, 7px) rotate(4deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seal-half {
+    transition: none;
+  }
 }

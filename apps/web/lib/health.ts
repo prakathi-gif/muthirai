@@ -1,8 +1,4 @@
-import { z } from "zod";
-
 export type Health = "ok" | "database-down" | "api-unreachable";
-
-const healthResponse = z.object({ database: z.enum(["up", "down"]) });
 
 /** Asks the API how it is. Never throws, so the page can always be shown. */
 export async function getHealth(apiUrl: string): Promise<Health> {
@@ -12,8 +8,10 @@ export async function getHealth(apiUrl: string): Promise<Health> {
       // Longer than the API's own 10 second wait for the database.
       signal: AbortSignal.timeout(12_000),
     });
-    const { database } = healthResponse.parse(await response.json());
-    return database === "up" ? "ok" : "database-down";
+    const answer = (await response.json()) as { database?: unknown } | null;
+    if (answer?.database === "up") return "ok";
+    if (answer?.database === "down") return "database-down";
+    return "api-unreachable";
   } catch {
     return "api-unreachable";
   }

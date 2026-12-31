@@ -1,10 +1,12 @@
 import { serve } from "@hono/node-server";
+import { assertMlDsaSupported } from "@muthirai/crypto";
 import { createDatabase } from "@muthirai/db";
 import { createApp } from "./app.ts";
 import { readEnv } from "./env.ts";
 
-function loadEnv() {
+function prepare() {
   try {
+    assertMlDsaSupported();
     return readEnv(process.env);
   } catch (error) {
     console.error(error instanceof Error ? error.message : error);
@@ -12,9 +14,15 @@ function loadEnv() {
   }
 }
 
-const env = loadEnv();
+const env = prepare();
 const database = createDatabase(env.DATABASE_URL);
-const app = createApp({ pingDatabase: database.ping });
+const app = createApp({
+  db: database.db,
+  pingDatabase: database.ping,
+  masterKey: env.MASTER_KEY,
+  webOrigin: env.WEB_ORIGIN,
+  trustedProxyHops: env.TRUSTED_PROXY_HOPS,
+});
 
 const server = serve({ fetch: app.fetch, port: env.PORT }, (info) => {
   console.log(`API running at http://localhost:${info.port}`);

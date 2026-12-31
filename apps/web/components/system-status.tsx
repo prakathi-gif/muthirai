@@ -33,7 +33,7 @@ export async function SystemStatus() {
         <p className="font-medium">{title}</p>
         <p className="text-muted">{detail}</p>
         {health !== "ok" && (
-          <a href="/" className="mt-1 inline-block py-2 text-seal underline underline-offset-4">
+          <a href="/status" className="mt-1 inline-block py-2 text-wax-dark underline underline-offset-4">
             Check again
           </a>
         )}

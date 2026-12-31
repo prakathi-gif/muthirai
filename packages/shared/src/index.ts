@@ -56,6 +56,74 @@ export type Verification = {
     someFieldsHidden: boolean;
   };
   revokedAt?: string;
+  /** The signed data behind this result, holding only the shared fields. */
+  proof?: SignedProof;
   /** The seal matches, but the college reported this key as stolen. */
   keyCompromised?: boolean;
 };
+
+// Signed data anyone can check without trusting our website.
+export type SignedProof = {
+  sdJwt: string;
+  mlDsaSignature: string;
+  ed25519PublicKey: string;
+  mlDsaPublicKey: string;
+};
+
+// What the API sends to the website. Dates are ISO text.
+export type CurrentUser = { name: string; email: string; role: Role; collegeName: string | null };
+export type CollegeStatus = "pending" | "approved" | "suspended";
+export type Person = { id: string; name: string; email: string; canLogIn: boolean };
+export type AdminCollege = {
+  id: string;
+  name: string;
+  status: CollegeStatus;
+  createdAt: string;
+  certificates: number;
+  staff: Person[];
+};
+export type CollegeOverview = {
+  name: string;
+  status: CollegeStatus;
+  certificates: number;
+  revoked: number;
+  students: number;
+};
+export type CollegeCertificate = {
+  id: string;
+  email: string;
+  fields: CertificateFields;
+  issuedAt: string;
+  revokedAt: string | null;
+  revocationReason: string | null;
+};
+export type CsvRow = {
+  line: number;
+  email: string;
+  fields: Partial<Record<FieldName, string>>;
+  errors: string[];
+};
+export type CollegeKey = {
+  id: string;
+  status: "active" | "retired" | "compromised";
+  createdAt: string;
+  certificates: number;
+};
+export type Activity = {
+  id: number;
+  action: string;
+  actor: string | null;
+  collegeName: string | null;
+  result: string | null;
+  createdAt: string;
+};
+export type StudentCertificate = {
+  id: string;
+  collegeName: string;
+  fields: CertificateFields;
+  issuedAt: string;
+  revokedAt: string | null;
+  links: { id: string; fields: FieldName[]; expiresAt: string }[];
+};
+/** A path on the website. The secret part is after the "#". */
+export type SecretLink = { path: string; expiresAt: string };

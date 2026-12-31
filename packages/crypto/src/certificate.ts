@@ -122,3 +122,9 @@ export async function checkSeal(
     return { result: "fields-mismatch" };
   }
 }
+
+/** Reads the fields without checking the seal. Only for showing our own records. */
+export async function readFields(sdJwt: string): Promise<CertificateFields> {
+  const decoded = await new SdJwtInstance(hashing).decode(sdJwt);
+  return certificateFieldsSchema.parse(await decoded.getClaims(hashing.hasher));
+}
